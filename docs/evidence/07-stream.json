@@ -1,0 +1,24 @@
+{
+  "dashboardRefresh": false,
+  "opens": 2,
+  "snapshots": 3,
+  "sessions": [
+    [
+      "5934",
+      "5936",
+      "5938",
+      "5940",
+      "5942"
+    ],
+    [
+      "5946",
+      "5948"
+    ]
+  ],
+  "clientClosed": true,
+  "copiesPerFrame": 2,
+  "from": "1797879788328",
+  "to": "1797879968328",
+  "buffer": 299,
+  "database": 299
+}
