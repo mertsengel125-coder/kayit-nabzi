@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+if ! docker info >/dev/null 2>&1 && command -v colima >/dev/null && docker context inspect colima-mis233 >/dev/null 2>&1; then
+  if ! docker --context colima-mis233 info >/dev/null 2>&1; then colima start mis233 --activate=false; fi
+fi
+node scripts/env.mjs
+if [ ! -f plugins/sengel-kayit-panel/dist/module.js ] || [ ! -f plugins/sengel-kayit-datasource/dist/module.js ]; then
+  npm ci --no-fund --no-audit
+  npm run build
+fi
+./scripts/compose up -d --build
+echo "Kayıt Nabzı · http://127.0.0.1:${GRAFANA_PORT:-3233}/d/kayit-nabzi/"

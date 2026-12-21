@@ -1,0 +1,261 @@
+.kn {
+  --base: #f8fbfd;
+  --ink: #172e43;
+  --sub: #496379;
+  --line: #d6e2e9;
+  --mint: #00765e;
+  --blue: #4063d3;
+  --amber: #ad500a;
+  --card: #fff;
+  --shade: #eef4f8;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  background: var(--base);
+  font:
+    14px/1.35 Inter,
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow: auto;
+  color-scheme: light;
+}
+.kn.dark {
+  --base: #0d1726;
+  --ink: #f0f5fc;
+  --sub: #a0b4cc;
+  --line: #26364a;
+  --mint: #50dfbb;
+  --blue: #869ffc;
+  --amber: #ffb565;
+  --card: #17273c;
+  --shade: #152236;
+  color-scheme: dark;
+}
+.kn * {
+  box-sizing: border-box;
+}
+.kn header,
+.kn footer,
+.kn .brand,
+.kn .pill,
+.kn .legend,
+.kn .detail,
+.kn .kn-pop div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.kn header {
+  height: 76px;
+  flex: none;
+}
+.kn .brand {
+  gap: 12px;
+  color: var(--mint);
+}
+.kn .eyebrow {
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.17em;
+}
+.kn h2 {
+  font:
+    650 20px/1.3 Inter,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin: 1px 0 0;
+}
+.kn .pill {
+  font-size: 12px;
+  font-weight: 600;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 24px;
+  color: var(--mint);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.kn .pill.kn-over {
+  color: var(--amber);
+}
+.kn .pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.kn .stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  flex: none;
+  height: 93px;
+  border-block: 1px solid var(--line);
+  align-items: center;
+}
+.kn .stats > div {
+  padding-left: clamp(12px, 2vw, 36px);
+  border-left: 1px solid var(--line);
+}
+.kn .stats > div:first-child {
+  border: 0;
+  padding-left: 0;
+}
+.kn .stats span,
+.kn .legend,
+.kn .detail,
+.kn footer,
+.kn .kn-pop {
+  font-size: 12px;
+  color: var(--sub);
+}
+.kn .stats strong {
+  display: block;
+  font-size: clamp(22px, 2.3vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+.kn .stats small {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.kn .legend,
+.kn .detail {
+  justify-content: flex-start;
+  flex: none;
+  gap: 20px;
+  height: 42px;
+}
+.kn .legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.kn .legend span:before {
+  content: "";
+  width: 18px;
+  border-top: 3px solid var(--mint);
+}
+.kn .legend span:nth-child(2):before {
+  border-color: var(--blue);
+}
+.kn .legend span:nth-child(3):before {
+  border-top: 2px dashed var(--amber);
+}
+.kn em,
+.kn .detail button {
+  font-style: normal;
+  margin-left: auto;
+}
+.kn .kn-chart {
+  position: relative;
+  flex: none;
+}
+.kn .kn-chart svg {
+  cursor: crosshair;
+  display: block;
+}
+.kn .kn-chart svg:focus-visible,
+.kn button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.kn .kn-chart text {
+  font-size: 11px;
+  fill: var(--sub);
+}
+.kn .kn-pop {
+  position: absolute;
+  pointer-events: none;
+  width: 148px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px #0002;
+  padding: 10px;
+  line-height: 1.55;
+}
+.kn b,
+.kn strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.kn .detail {
+  height: 32px;
+  background: var(--shade);
+  border-radius: 6px;
+  padding: 0 12px;
+  margin: 4px 0 0;
+}
+.kn .detail button {
+  border: 0;
+  background: transparent;
+  color: var(--mint);
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.kn footer {
+  font-size: 11.5px;
+  min-height: 36px;
+  margin-top: auto;
+  flex: none;
+  gap: 5px;
+  justify-content: space-between;
+}
+.kn footer span:last-child {
+  margin-left: auto;
+}
+.kn .empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  color: var(--sub);
+  text-align: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.kn.narrow .stats {
+  height: 116px;
+  grid-template-columns: repeat(2, 1fr);
+}
+.kn.narrow .stats > div {
+  border: 0;
+  padding: 0;
+}
+.kn.narrow .stats strong {
+  font-size: 20px;
+}
+.kn.narrow .stats span {
+  font-size: 11px;
+}
+.kn.narrow .legend,
+.kn.narrow .detail {
+  gap: 10px;
+  font-size: 11px;
+}
+.kn.narrow .detail {
+  height: 39px;
+  flex-wrap: wrap;
+  padding: 3px 6px;
+  gap: 4px 8px;
+}
+.kn.narrow .legend span:before {
+  width: 12px;
+}
+.kn.narrow .brand {
+  gap: 7px;
+}
+.kn.narrow h2 {
+  font-size: 17px;
+}
+.kn.narrow .pill {
+  font-size: 11px;
+  padding: 6px 8px;
+}
