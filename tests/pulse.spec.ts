@@ -75,7 +75,7 @@ test("Panel options change the warning line and cards", async ({
   await expect(panel).not.toContainText("Toplam istek");
   await expect(panel).toContainText(signature);
 });
-for (const kind of ["503", "invalid", "timeout"]) {
+for (const kind of ["500", "503", "invalid", "timeout"]) {
   test("Recover from " + kind, async ({ gotoDashboardPage, page }) => {
     const endpoint = "**/proxy/uid/kayit-api/samples?*";
     await page.route(endpoint, async (route) => {
@@ -83,7 +83,7 @@ for (const kind of ["503", "invalid", "timeout"]) {
         await new Promise((resolve) => setTimeout(resolve, 7200));
       await route
         .fulfill({
-          status: kind === "503" ? 503 : 200,
+          status: kind.startsWith("5") ? Number(kind) : 200,
           json: { unavailable: true },
         })
         .catch(() => {});
@@ -94,7 +94,7 @@ for (const kind of ["503", "invalid", "timeout"]) {
     });
     const panel = page.getByTestId("kayit-panel");
     await expect(panel).toContainText(
-      kind === "503"
+      kind.startsWith("5")
         ? "ulaşılamadı"
         : kind === "timeout"
           ? "zaman aşımına"

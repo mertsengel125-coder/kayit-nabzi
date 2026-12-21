@@ -7,6 +7,12 @@ test("SQL comparison, two panel identities and local model output", async ({
   page,
   gotoDashboardPage,
 }) => {
+  const plugins = await (await page.request.get("/api/plugins")).json();
+  for (const id of ["sengel-window-panel", "sengel-kayit-panel"]) {
+    expect(plugins).toContainEqual(
+      expect.objectContaining({ id, type: "panel", enabled: true }),
+    );
+  }
   await page.setViewportSize({ width: 1430, height: 1210 });
   await gotoDashboardPage(dashboard);
   const sql = page.getByTestId("sql-panel");
