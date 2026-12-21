@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+if [ -z "${DOCKER_CONTEXT:-}${DOCKER_HOST:-}" ] && docker context inspect colima-mis233 >/dev/null 2>&1; then
+  export DOCKER_CONTEXT=colima-mis233
+fi
+if docker compose version >/dev/null 2>&1; then exec docker compose "$@"; fi
+exec docker-compose "$@"

@@ -1,0 +1,14 @@
+{
+  "extends": "./.config/tsconfig.json",
+  "compilerOptions": {
+    "typeRoots": [
+      "../../node_modules/@types"
+    ],
+    "types": [
+      "node",
+      "react",
+      "react-dom"
+    ],
+    "skipLibCheck": true
+  }
+}

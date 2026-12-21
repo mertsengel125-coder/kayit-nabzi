@@ -1,0 +1,21 @@
+{
+  "name": "kayit-nabzi",
+  "private": true,
+  "version": "0.5.0",
+  "author": "Arif Mert Şengel",
+  "workspaces": [
+    "plugins/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "node --test tests/*.test.mjs",
+    "e2e": "playwright test",
+    "format": "prettier --write \"plugins/*/src/**/*.{ts,tsx,css}\" \"service/*.mjs\" \"tests/*.{mjs,ts}\""
+  },
+  "devDependencies": {
+    "@grafana/plugin-e2e": "^4.1.1",
+    "@playwright/test": "1.66.1",
+    "prettier": "^3.6.0"
+  }
+}
