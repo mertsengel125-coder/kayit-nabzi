@@ -1,6 +1,14 @@
 import { createServer } from "node:http";
 import { setTimeout as wait } from "node:timers/promises";
 import pg from "pg";
+import {WebSocketServer,WebSocket} from "ws";
+const live=new WebSocketServer({noServer:true,maxPayload:1024,perMessageDeflate:false});
+function publish(row){
+ for(const client of live.clients) if(client.readyState===WebSocket.OPEN && client.operation===row.operation){
+   if(client.bufferedAmount>65536) client.terminate();
+   else client.send(JSON.stringify(row));
+ }
+}
 
 const pool = new pg.Pool({
   max: 4,
@@ -58,10 +66,11 @@ async function probe(operation) {
     console.warn("Probe failed:", e.message);
   }
   const ms = performance.now() - start;
-  await pool.query(
-    "INSERT INTO samples(operation,duration_ms,status) VALUES ($1,$2,$3)",
+  const inserted=await pool.query(
+    "INSERT INTO samples(operation,duration_ms,status) VALUES ($1,$2,$3) RETURNING id, floor(extract(epoch from ts)*1000)::float8 AS time, operation, duration_ms AS ms,status",
     [operation, ms, status],
   );
+  publish(inserted.rows[0]);
 }
 setInterval(() => {
   for (const op of operations)
@@ -75,7 +84,7 @@ setInterval(
   60000,
 );
 
-createServer(async (req, res) => {
+const api=createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://api");
     if (req.method !== "GET") return send(res, 405, { error: "Read only" });
@@ -115,3 +124,13 @@ createServer(async (req, res) => {
     send(res, 503, { error: "Metrics database unavailable" });
   }
 }).listen(8100, "0.0.0.0");
+
+api.on('upgrade',(req,socket,head)=>{
+ const url=new URL(req.url,'http://api');
+ const op=url.searchParams.get('operation');
+ if(url.pathname!=='/stream'||!operations.includes(op))return socket.destroy();
+ live.handleUpgrade(req,socket,head,client=>{
+   client.operation=op;
+   client.on('error',()=>client.terminate());
+ });
+});

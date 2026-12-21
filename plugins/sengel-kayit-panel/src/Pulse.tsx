@@ -38,6 +38,7 @@ export function Pulse({ width, height, data, options }: PanelProps<Options>) {
   const frame = data.series[0];
   const points = frame ? read(frame) : [];
   const step = Number(frame?.meta?.custom?.seconds || 5) * 1000;
+  const stream=frame?.meta?.custom;
   const last = points[points.length - 1];
   const chosen = points.find((p) => p.time === pinned);
   const focus = chosen || last;
@@ -76,9 +77,9 @@ export function Pulse({ width, height, data, options }: PanelProps<Options>) {
             </div>
           </div>
           {last && !error && width >= 290 && (
-            <span className={"pill " + (over ? "kn-over" : "")}>
+            <span className={"pill " + (over || stream?.state==="reconnecting" ? "kn-over" : "")}>
               <i />
-              {over ? "Eşik aşıldı" : "Eşik altında"}
+              {stream?.state==="reconnecting"?"Yeniden bağlanıyor":over ? "Eşik aşıldı" : "Eşik altında"}
             </span>
           )}
         </header>
@@ -165,6 +166,9 @@ export function Pulse({ width, height, data, options }: PanelProps<Options>) {
         </>
       )}
       <footer>
+        {width >= 580 && stream?.state && <span data-testid="live-state" data-id={stream.lastId} style={{color:stream.state==='live'?'var(--mint)':'var(--amber)'}}>
+          {stream.state==='live'?'● WebSocket · '+stream.received+' mesaj':stream.state==='reconnecting'?'Koptu · Son veri gösteriliyor':stream.state==='connecting'?'Bağlanıyor…':'REST · Geçmiş'}
+        </span>}
         {width >= 580 && (
           <span>
             Yerel HTTP deneyi{last ? " · " + step / 1000 + " sn aralık" : ""}

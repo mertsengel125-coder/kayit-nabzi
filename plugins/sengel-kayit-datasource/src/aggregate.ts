@@ -17,7 +17,7 @@ export interface Bucket {
   errorRate: number;
 }
 
-function validate(item: unknown): asserts item is Sample {
+export function validate(item: unknown): asserts item is Sample {
   const s = item as Sample;
   if (
     !s ||
