@@ -1,0 +1,5 @@
+{
+  "name":"superset-plugin-chart-kayit","version":"1.0.0","private":true,
+  "author":"Arif Mert Şengel","license":"Apache-2.0","main":"esm/index.js",
+  "scripts":{"build":"babel src --no-babelrc --config-file ./babel.config.js --extensions .ts,.tsx --out-dir esm"}
+}

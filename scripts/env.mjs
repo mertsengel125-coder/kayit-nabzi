@@ -1,12 +1,23 @@
 import { randomBytes } from "node:crypto";
-import { writeFileSync, existsSync } from "node:fs";
-const secret = () => randomBytes(20).toString("hex");
-if (!existsSync(".env")) {
-  writeFileSync(
+import { appendFileSync, existsSync, readFileSync } from "node:fs";
+const current = existsSync(".env") ? readFileSync(".env", "utf8") : "";
+const keys = [
+  "GF_PASSWORD",
+  "DB_PASSWORD",
+  "READER_PASSWORD",
+  "SS_PASSWORD",
+  "SS_SECRET",
+];
+const missing = keys.filter(
+  (key) => !current.split("\n").some((line) => line.startsWith(key + "=")),
+);
+if (missing.length)
+  appendFileSync(
     ".env",
-    ["GF_PASSWORD", "DB_PASSWORD", "READER_PASSWORD"]
-      .map((k) => k + "=" + secret())
-      .join("\n") + "\n",
-    { mode: 0o600, flag: "wx" },
+    (current && !current.endsWith("\n") ? "\n" : "") +
+      missing
+        .map((key) => key + "=" + randomBytes(32).toString("hex"))
+        .join("\n") +
+      "\n",
+    { mode: 0o600 },
   );
-}

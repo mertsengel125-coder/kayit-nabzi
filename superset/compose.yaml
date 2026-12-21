@@ -1,0 +1,18 @@
+services:
+  superset:
+    image: kayit-superset:4.1.4
+    ports: ["127.0.0.1:8088:8088"]
+    environment:
+      SUPERSET_SECRET_KEY: ${SS_SECRET}
+      SS_PASSWORD: ${SS_PASSWORD}
+      READER_PASSWORD: ${READER_PASSWORD}
+      SUPERSET_CONFIG_PATH: /app/kn/config.py
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ss-home:/app/superset_home
+      - ./superset:/app/kn:ro
+    depends_on:
+      db: {condition: service_healthy}
+    command: ["sh","/app/kn/run.sh"]
+volumes:
+  ss-home:

@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+node scripts/env.mjs
+./scripts/compose -f compose.yaml -f superset/compose.yaml up -d superset

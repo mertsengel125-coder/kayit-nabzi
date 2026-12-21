@@ -1,4 +1,4 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-./scripts/compose stop
+./scripts/compose -f compose.yaml -f superset/compose.yaml stop

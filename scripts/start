@@ -1,6 +1,9 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
+if [ -z "${DOCKER_CONTEXT:-}${DOCKER_HOST:-}" ] && docker context inspect colima-mis233 >/dev/null 2>&1; then
+  export DOCKER_CONTEXT=colima-mis233
+fi
 if ! docker info >/dev/null 2>&1 && command -v colima >/dev/null && docker context inspect colima-mis233 >/dev/null 2>&1; then
   if ! docker --context colima-mis233 info >/dev/null 2>&1; then colima start mis233 --activate=false; fi
 fi
@@ -9,5 +12,10 @@ if [ ! -f plugins/sengel-window-panel/dist/module.js ] || [ ! -f plugins/sengel-
   npm ci --no-fund --no-audit
   npm run build
 fi
-./scripts/compose up -d --build
+if docker image inspect kayit-superset:4.1.4 >/dev/null 2>&1; then
+  ./scripts/compose -f compose.yaml -f superset/compose.yaml up -d --build
+  echo "Superset · http://127.0.0.1:8088/explore/?slice_id=1"
+else
+  ./scripts/compose up -d --build
+fi
 echo "Kayıt Nabzı · http://127.0.0.1:${GRAFANA_PORT:-3233}/d/kayit-nabzi/"
