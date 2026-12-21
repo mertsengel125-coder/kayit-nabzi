@@ -1,0 +1,37 @@
+MIS 233.01 · 2026-12-21 · Grafana 13.2.4 · Node 24.24.0 · macOS ARM64
+Fresh installation from tracked source files, both TypeScript checks exited 0.
+added 677 packages in 5s
+webpack 5.114.1 compiled successfully in 295 ms
+webpack 5.114.1 compiled successfully in 236 ms
+✔ Ignores duplicates, the upper boundary and unrelated operations, sorts by time (0.896042ms)
+✔ Nearest-rank p95 and even sample median are distinct (0.115958ms)
+✔ Empty data and time gaps are never zero-filled (0.19625ms)
+✔ Rejects malformed payload, invalid rows and unsupported step (0.182375ms)
+✔ Whole-window error rate is weighted by actual request count (0.10275ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90.061791
+
+  ✓   1 [auth] › node_modules/@grafana/plugin-e2e/dist/auth/auth.setup.js:5:7 › authenticate (38ms)
+  ✓   2 [chromium] › tests/pulse.spec.ts:4:1 › Live measures, keyboard navigation and pinning (1.7s)
+  ✓   3 [chromium] › tests/pulse.spec.ts:26:1 › Datasource health test (1.8s)
+  ✓   4 [chromium] › tests/pulse.spec.ts:37:1 › Both editor parameters affect the result (1.2s)
+  ✓   5 [chromium] › tests/pulse.spec.ts:49:1 › Empty range keeps the author visible (1.4s)
+  ✓   6 [chromium] › tests/pulse.spec.ts:61:1 › Panel options change the warning line and cards (1.1s)
+  ✓   7 [chromium] › tests/pulse.spec.ts:79:3 › Recover from 503 (2.3s)
+  ✓   8 [chromium] › tests/pulse.spec.ts:79:3 › Recover from invalid (2.3s)
+  ✓   9 [chromium] › tests/pulse.spec.ts:79:3 › Recover from timeout (8.4s)
+Panel dimensions [ 320, 320, 596, 596 ]
+  ✓  10 [chromium] › tests/pulse.spec.ts:113:3 › Responsive panel at 320px (1.4s)
+Panel dimensions [ 900, 900, 596, 596 ]
+  ✓  11 [chromium] › tests/pulse.spec.ts:113:3 › Responsive panel at 900px (1.4s)
+  ✓  12 [chromium] › tests/pulse.spec.ts:138:1 › Saved panel settings survive dashboard reload (2.3s)
+  12 passed (25.9s)
+
+{"from":1797878430836,"until":1797878490836,"operation":"register","postgres":99,"grafanaSQL":99,"rest":99}
+{"from":1797878430836,"until":1797878490836,"operation":"search","postgres":99,"grafanaSQL":99,"rest":99}
