@@ -4,6 +4,7 @@ import { useTheme2 } from "@grafana/ui";
 import { clock, fmt, read, summary } from "./model";
 import { Chart } from "./Chart";
 import "./panel.css";
+import { Insight } from "./Insight";
 
 export interface Options {
   limit: number;
@@ -38,7 +39,7 @@ export function Pulse({ width, height, data, options }: PanelProps<Options>) {
   const frame = data.series[0];
   const points = frame ? read(frame) : [];
   const step = Number(frame?.meta?.custom?.seconds || 5) * 1000;
-  const stream=frame?.meta?.custom;
+  const stream = frame?.meta?.custom;
   const last = points[points.length - 1];
   const chosen = points.find((p) => p.time === pinned);
   const focus = chosen || last;
@@ -50,8 +51,12 @@ export function Pulse({ width, height, data, options }: PanelProps<Options>) {
   const small = height < 320 || width < 270;
   const showDetails =
     options.mode !== "simple" && height >= (compact ? 485 : 405);
+  const showAI = showDetails && height >= (compact ? 510 : 452);
   const chartHeight =
-    height - (compact ? 202 : 190) - (showDetails ? (compact ? 116 : 93) : 0);
+    height -
+    (showAI ? 64 : 0) -
+    (compact ? 202 : 190) -
+    (showDetails ? (compact ? 116 : 93) : 0);
   const over = last?.p95 > limit;
   const error = data.error?.message || data.errors?.[0]?.message;
   const message =
@@ -77,9 +82,18 @@ export function Pulse({ width, height, data, options }: PanelProps<Options>) {
             </div>
           </div>
           {last && !error && width >= 290 && (
-            <span className={"pill " + (over || stream?.state==="reconnecting" ? "kn-over" : "")}>
+            <span
+              className={
+                "pill " +
+                (over || stream?.state === "reconnecting" ? "kn-over" : "")
+              }
+            >
               <i />
-              {stream?.state==="reconnecting"?"Yeniden bağlanıyor":over ? "Eşik aşıldı" : "Eşik altında"}
+              {stream?.state === "reconnecting"
+                ? "Yeniden bağlanıyor"
+                : over
+                  ? "Eşik aşıldı"
+                  : "Eşik altında"}
             </span>
           )}
         </header>
@@ -125,6 +139,18 @@ export function Pulse({ width, height, data, options }: PanelProps<Options>) {
               </div>
             </div>
           )}
+          {showAI && (
+            <Insight
+              points={points}
+              selected={chosen?.time}
+              limit={limit}
+              step={step}
+              from={Number(stream?.from || 0)}
+              to={Number(stream?.to || Date.now())}
+              stale={stream?.state === "reconnecting"}
+              compact={width < 700}
+            />
+          )}
           <div className="legend">
             <span>p95</span>
             <span>Ortanca</span>
@@ -166,9 +192,26 @@ export function Pulse({ width, height, data, options }: PanelProps<Options>) {
         </>
       )}
       <footer>
-        {width >= 580 && stream?.state && <span data-testid="live-state" data-id={stream.lastId} style={{color:stream.state==='live'?'var(--mint)':'var(--amber)'}}>
-          {stream.state==='live'?'● WebSocket · '+stream.received+' mesaj':stream.state==='reconnecting'?'Koptu · Son veri gösteriliyor':stream.state==='connecting'?'Bağlanıyor…':'REST · Geçmiş'}
-        </span>}
+        {width >= 580 && stream?.state && (
+          <span
+            data-testid="live-state"
+            data-id={stream.lastId}
+            data-from={stream.from}
+            data-to={stream.to}
+            data-count={stats.requests}
+            style={{
+              color: stream.state === "live" ? "var(--mint)" : "var(--amber)",
+            }}
+          >
+            {stream.state === "live"
+              ? "● WebSocket · " + stream.received + " mesaj"
+              : stream.state === "reconnecting"
+                ? "Koptu · Son veri gösteriliyor"
+                : stream.state === "connecting"
+                  ? "Bağlanıyor…"
+                  : "REST · Geçmiş"}
+          </span>
+        )}
         {width >= 580 && (
           <span>
             Yerel HTTP deneyi{last ? " · " + step / 1000 + " sn aralık" : ""}

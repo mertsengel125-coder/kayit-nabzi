@@ -259,3 +259,32 @@
   font-size: 11px;
   padding: 6px 8px;
 }
+
+.kn .kn-ai {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  height: 64px;
+  flex: none;
+  background: var(--shade);
+  color: var(--sub);
+  font-size: 12px;
+  border-left: 3px solid var(--mint);
+  padding: 0 14px;
+}
+.kn .kn-ai strong,
+.kn .kn-ai span {
+  display: block;
+  line-height: 1.65;
+}
+.kn.narrow .kn-ai {
+  font-size: 11px;
+  padding: 0 7px;
+}
+.kn .kn-ai div + div {
+  text-align: right;
+}
+.kn footer span:first-child {
+  margin-right: 12px;
+}
