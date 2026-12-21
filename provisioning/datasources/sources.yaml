@@ -14,3 +14,10 @@ datasources:
       maxIdleConns: 2
     secureJsonData:
       password: $READER_PASSWORD
+  - name: Kayıt API
+    type: sengel-kayit-datasource
+    uid: kayit-api
+    access: proxy
+    url: http://api:8100
+    isDefault: true
+    editable: true

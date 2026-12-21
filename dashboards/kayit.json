@@ -1,6 +1,47 @@
 {
-  "uid":"kayit-nabzi","title":"Kayıt Nabzı","schemaVersion":41,
-  "tags":["MIS 233.01"], "timezone":"browser", "editable":true,
-  "time":{"from":"now-3m","to":"now"},"refresh":"5s",
-  "panels":[{"type":"sengel-kayit-panel","id":1,"title":"MIS 233.01 · Advanced Web Development","gridPos":{"x":0,"y":0,"w":24,"h":16},"options":{},"targets":[]}]
+  "uid": "kayit-nabzi",
+  "title": "Kayıt Nabzı",
+  "schemaVersion": 41,
+  "tags": [
+    "MIS 233.01"
+  ],
+  "timezone": "browser",
+  "editable": true,
+  "time": {
+    "from": "now-3m",
+    "to": "now"
+  },
+  "refresh": "5s",
+  "panels": [
+    {
+      "type": "sengel-kayit-panel",
+      "id": 1,
+      "title": "Ders kayıt performansı",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 19
+      },
+      "options": {
+        "limit": 300,
+        "mode": "detail"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "operation": "register",
+          "seconds": 5,
+          "datasource": {
+            "uid": "kayit-api",
+            "type": "sengel-kayit-datasource"
+          }
+        }
+      ],
+      "datasource": {
+        "uid": "kayit-api",
+        "type": "sengel-kayit-datasource"
+      }
+    }
+  ]
 }
