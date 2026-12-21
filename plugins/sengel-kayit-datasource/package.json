@@ -1,6 +1,6 @@
 {
   "name": "sengel-kayit-datasource",
-  "version": "0.5.0",
+  "version": "0.10.0",
   "scripts": {
     "build": "webpack -c ./.config/webpack/webpack.config.ts --env production",
     "typecheck": "tsc --noEmit"

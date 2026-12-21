@@ -75,8 +75,17 @@ function Editor({
           ))}
         </select>
       </InlineField>
-      <label style={{display:'flex',alignItems:'center',gap:6,margin:0}}>
-      <input aria-label="Canlı akış" type="checkbox" checked={!!value.live} onChange={e=>change({live:e.target.checked})}/>WebSocket</label>
+      <label
+        style={{ display: "flex", alignItems: "center", gap: 6, margin: 0 }}
+      >
+        <input
+          aria-label="Canlı akış"
+          type="checkbox"
+          checked={!!value.live}
+          onChange={(e) => change({ live: e.target.checked })}
+        />
+        WebSocket
+      </label>
     </Stack>
   );
 }

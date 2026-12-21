@@ -1,7 +1,7 @@
 {
   "name": "kayit-nabzi",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.10.0",
   "author": "Arif Mert Şengel",
   "workspaces": [
     "plugins/*"
@@ -15,11 +15,17 @@
     "start": "./scripts/start",
     "stop": "./scripts/stop",
     "verify": "node scripts/verify.mjs",
-    "replay": "node scripts/replay.mjs"
+    "replay": "node scripts/replay.mjs",
+    "lint": "eslint plugins/*/src service/*.mjs tests scripts research superset",
+    "research": "node research/evaluate.mjs",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@grafana/plugin-e2e": "^4.1.1",
     "@playwright/test": "1.66.1",
-    "prettier": "^3.6.0"
+    "eslint": "^10.17.0",
+    "prettier": "^3.6.0",
+    "typescript-eslint": "^8.77.0"
   }
 }
