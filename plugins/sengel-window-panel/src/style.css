@@ -1,0 +1,25 @@
+.windows-panel{--bg:#f8fbfd;--ink:#172e43;--dim:#496379;--ok:#00765e;--mid:#4165ce;--bad:#b85713;--stripe:#e8f1f7;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);padding:14px 24px 9px;font:12px/1.45 Inter,system-ui;overflow:auto;font-variant-numeric:tabular-nums}
+.windows-panel.night{--bg:#0d1726;--ink:#edf6ff;--dim:#adc0d8;--ok:#50dfbb;--mid:#86a3ff;--bad:#ffb565;--stripe:#152236}
+.windows-panel .w-head,.windows-panel .w-scale,.windows-panel .w-row,.windows-panel .w-read{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.windows-panel .w-head{margin-bottom:10px;color:var(--dim)}
+.windows-panel .w-head strong{color:var(--ink);font-size:16px}
+.windows-panel .w-row{margin:4px 0;height:25px}
+.windows-panel .w-row>span{width:90px;font-weight:600}
+.windows-panel .w-grid{display:flex;flex:1;gap:clamp(0px,0.15vw,3px);min-width:0;height:100%}
+.windows-panel .w-grid button{min-width:0;flex:1;position:relative;border:0;border-radius:3px;padding:0;background:var(--ok);color:var(--bg);overflow:hidden;cursor:pointer;font-size:16px}
+.windows-panel button[data-kind=slow]{background:var(--bad)}
+.windows-panel button[data-kind=mid]{background:var(--mid)}
+.windows-panel button[data-kind=missing]{background:var(--stripe)}
+.windows-panel button.chosen,.windows-panel button:focus-visible{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
+.windows-panel .w-scale{color:var(--dim);font-size:11px;margin:4px 0 10px 100px}
+.windows-panel .w-scale b{color:var(--ok)}
+.windows-panel .w-scale i{color:var(--bad);font-style:normal}
+.windows-panel .w-scale span:nth-child(2){color:var(--mid)}
+.windows-panel .w-read{background:var(--stripe);padding:8px 12px;border-radius:6px;flex-wrap:wrap;gap:3px 10px}
+.windows-panel .w-by{text-align:right;margin-top:auto;padding-top:5px;font-size:11.5px;color:var(--dim)}
+.windows-panel .w-by b{color:var(--ink)}
+.windows-panel.slim{padding:10px 12px 7px}
+.windows-panel.slim .w-head strong{font-size:14px}
+.windows-panel.slim .w-row>span{width:68px;font-size:11px}
+.windows-panel.slim .w-scale{margin-left:0;font-size:10px}
+.windows-panel.slim .w-read{display:grid;padding:5px 8px;font-size:11px}

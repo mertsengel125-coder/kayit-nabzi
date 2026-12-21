@@ -45,9 +45,10 @@ services:
       GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
       GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
       GF_PLUGINS_PREINSTALL_DISABLED: "true"
-      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: sengel-kayit-panel,sengel-kayit-datasource
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: sengel-kayit-panel,sengel-kayit-datasource,sengel-window-panel
     volumes:
       - grafana-data:/var/lib/grafana
+      - ./plugins/sengel-window-panel/dist:/var/lib/grafana/plugins/sengel-window-panel:ro
       - ./plugins/sengel-kayit-panel/dist:/var/lib/grafana/plugins/sengel-kayit-panel:ro
       - ./plugins/sengel-kayit-datasource/dist:/var/lib/grafana/plugins/sengel-kayit-datasource:ro
       - ./provisioning/datasources:/etc/grafana/provisioning/datasources:ro
