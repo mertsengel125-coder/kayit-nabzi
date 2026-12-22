@@ -1,0 +1,17 @@
+Kayıt Nabzı · Arif Mert Şengel · 2026-12-22
+Apache Superset 4.1.4 · 5eb5d6077e4b0b0fa77f91398ac1d59de395b4a6
+Command from project root    ./superset/course-build ../../work/superset
+Service    superset-node
+Exit code    0
+
+Selected output (dependency notices omitted)
+ Container superset_node Created
+v18.20.8
+10.8.2
+> superset-plugin-chart-kayit@1.0.0 build
+> babel src --no-babelrc --config-file ./babel.config.js --extensions .ts,.tsx --out-dir esm
+Successfully compiled 7 files with Babel (108ms).
+    "superset-plugin-chart-kayit": "file:./packages/superset-plugin-chart-kayit"
+import { SupersetPluginChartKayit } from 'superset-plugin-chart-kayit';
+        new SupersetPluginChartKayit().configure({ key: 'ext-kayit-nabzi' }),
+      name: t("Arif Mert Şengel"),

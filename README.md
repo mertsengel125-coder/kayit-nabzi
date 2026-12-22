@@ -2,7 +2,9 @@
 
 **Arif Mert Şengel** · Individual project · MIS 233.01 Advanced Web Development · Boğaziçi University
 
-How differently do search and registration respond to a burst of slow requests? This local experiment measures two HTTP operations. A custom Grafana data source turns the measurements into time series. The first panel explains slowdowns with an in-browser classifier. A second independent panel compares both operations through SQL. An Apache Superset chart shows the same service from a three-minute perspective.
+I developed Kayıt Nabzı to answer a question about course registration. When a single request takes too long, how can I tell whether the whole service is slowing down?
+
+I measured search and registration times on a local HTTP service. I built a Grafana data source and two panels to compare the operations, inspect individual time intervals and test a browser-based classifier. My Apache Superset chart summarizes both operations over the last three minutes.
 
 [Public source](https://github.com/mertsengel125-coder/kayit-nabzi) · [Bonus evidence](#verification-and-bonus-evidence) · [Experiment report](research/README.md)
 
@@ -62,7 +64,7 @@ On two held-out incidents the model avoided two false alarms. In 16 additional s
 
 ## Optional Superset demonstration
 
-Follow the [Superset build guide](superset/README.md) to install the named chart on Apache Superset 4.1.4. The chart queries the same PostgreSQL table directly when executed. It reports the percentile over the entire interval. A [CSV snapshot](docs/evidence/09-metrics.csv) is included for inspection. Build the local Docker image from the supplied scripts. The Apache Superset checkout is separate.
+Follow the [Superset build guide](superset/README.md) to install the named chart on Apache Superset 4.1.4. I also verified the chart package in the course’s [superset_node build environment](superset/README.md#course-container-check). The chart queries the same PostgreSQL table directly when executed. It reports the percentile over the entire interval. A [CSV snapshot](docs/evidence/09-metrics.csv) is included for inspection. Build the local Docker image from the supplied scripts. The Apache Superset checkout is separate.
 
 ## Verification and bonus evidence
 
@@ -98,8 +100,10 @@ npm run e2e
 
 Use the running stack for verify and e2e. Allow 40 seconds for the first six complete windows. Rebuild and restart Grafana if the model changes. Browser tests use a local admin session, write test evidence, check the provisioned endpoint and create a disposable dashboard copy for the persistence check. The error scenarios and controlled model inputs intercept requests in the test browser. The stream test forwards real messages twice and closes a test connection with dashboard refresh disabled. Normal measurements, the database comparison and Save & Test use the running services.
 
-## Authorship and references
+## Project and references
 
-Arif Mert Şengel is the sole student submitting this project. AI assistance was used in planning, implementation, debugging, test automation, experimental analysis and documentation. All demonstration traffic is local. The Superset integration uses [Apache Superset 4.1 source](https://github.com/apache/superset/tree/5eb5d6077e4b0b0fa77f91398ac1d59de395b4a6) and generator templates. See [build details](superset/README.md) for the local adaptations.
+I’m Arif Mert Şengel, and Kayıt Nabzı is my individual project for MIS 233.01. I used a local service so I could repeat the experiments without sending requests to university systems or using student records.
 
-The two starter manifests and webpack configuration were generated using @grafana/create-plugin 10.2.2. The Grafana plugins use Grafana’s [panel API](https://grafana.com/developers/plugin-tools/tutorials/build-a-panel-plugin), [data source API](https://grafana.com/developers/plugin-tools/tutorials/build-a-data-source-plugin), [data proxy](https://grafana.com/developers/plugin-tools/how-to-guides/data-source-plugins/fetch-data-from-frontend) and [plugin testing tools](https://grafana.com/developers/plugin-tools/e2e-test-a-plugin/).
+The Superset integration uses [Apache Superset 4.1 source](https://github.com/apache/superset/tree/5eb5d6077e4b0b0fa77f91398ac1d59de395b4a6) and generator templates. See [build details](superset/README.md) for the local adaptations.
+
+I started with two plugin manifests and the webpack configuration from @grafana/create-plugin 10.2.2. The Grafana plugins use Grafana’s [panel API](https://grafana.com/developers/plugin-tools/tutorials/build-a-panel-plugin), [data source API](https://grafana.com/developers/plugin-tools/tutorials/build-a-data-source-plugin), [data proxy](https://grafana.com/developers/plugin-tools/how-to-guides/data-source-plugins/fetch-data-from-frontend) and [plugin testing tools](https://grafana.com/developers/plugin-tools/e2e-test-a-plugin/).

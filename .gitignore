@@ -12,3 +12,5 @@ playwright/.auth/
 !.env.example
 *.pem
 *.key
+
+/superset/course-root/

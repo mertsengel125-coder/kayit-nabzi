@@ -1,0 +1,14 @@
+# Override only the build service of Apache Superset 4.1.4.
+# An isolated copy of the pinned frontend is streamed into the container.
+services:
+  superset-node:
+    volumes: !override
+      - /app/superset-frontend
+      - ${KN_CHART_DIR:?set by course-build}:/kn:ro
+      - ${KN_CHART_DIR:?set by course-build}/course-root:/root:rw
+    working_dir: /app
+    environment:
+      SCARF_ANALYTICS: "false"
+      PUPPETEER_SKIP_DOWNLOAD: "true"
+      CYPRESS_INSTALL_BINARY: "0"
+      npm_config_cache: /tmp/npm-cache

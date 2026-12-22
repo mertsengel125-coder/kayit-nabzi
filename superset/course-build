@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export KN_CHART_DIR="$(cd "$(dirname "$0")" && pwd)"
+src="$(cd "${1:?Pass the path of the Apache Superset 4.1.4 checkout}" && pwd)"
+rev=5eb5d6077e4b0b0fa77f91398ac1d59de395b4a6
+test "$(git -C "$src" rev-parse HEAD)" = "$rev" || { echo "Check out $rev first" >&2; exit 1; }
+mkdir -p "$KN_CHART_DIR/course-root"
+git -C "$src" archive "$rev" superset-frontend superset_text.yml |
+  "$KN_CHART_DIR/../scripts/compose" -p kayit-course -f "$src/docker-compose.yml" \
+    -f "$KN_CHART_DIR/course.compose.yaml" run --rm -T --no-deps --name superset_node \
+    superset-node sh -ec '
+      tar -xf -
+      cd /app/superset-frontend
+      node --version
+      npm --version
+      npm install --save-exact @react-spring/web@9.7.3 currencyformatter.js@1.0.5 global-box@1.2.0 --legacy-peer-deps --ignore-scripts --no-audit --no-fund
+      node /kn/integrate.cjs
+      cd packages/superset-plugin-chart-kayit
+      npm run build
+      test -s esm/index.js
+      test -s esm/SupersetPluginChartKayit.js
+      grep -F "superset-plugin-chart-kayit" ../../package.json
+      grep -E "superset-plugin-chart-kayit|ext-kayit-nabzi" ../../src/visualizations/presets/MainPreset.js
+      grep -F "Arif Mert Şengel" src/plugin/index.ts
+    '
