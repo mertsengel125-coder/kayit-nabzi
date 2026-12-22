@@ -1,20 +1,22 @@
 Kayıt Nabzı · Arif Mert Şengel · MIS 233.01
-2026-12-21 · v0.10.0 · macOS ARM64 · Node 24.24.0 · Grafana 13.2.4 · PostgreSQL 17
+2026-12-21 to 2026-12-22 · v1.0.0 · macOS ARM64 · Node 24.24.0 · Grafana 13.2.4 · PostgreSQL 17
+9 unit tests passed · 17 Playwright checks passed (including authentication) · Superset Explore and picker passed
 
-1. Isolated source checkout
+1. Isolated source build
 npm ci · added 684 packages in 4s
-npm run research · results.json, labels.csv and knn-model.json reproduced byte for byte.
+npm run research · results.json, labels.csv, cases.js and knn-model.json reproduced byte for byte.
 npm run replay · saved sample processed successfully.
 npm run check · exit 0. ESLint and tsc --noEmit for the three Grafana packages passed.
-✔ Ignores duplicates, the upper boundary and unrelated operations, sorts by time (0.974416ms)
-✔ Nearest-rank p95 and even sample median are distinct (0.123417ms)
-✔ Empty data and time gaps are never zero-filled (0.061666ms)
-✔ Rejects malformed payload, invalid rows and unsupported step (0.268625ms)
-✔ Whole-window error rate is weighted by actual request count (0.30775ms)
-✔ Separated runs and training-only normalization (1.222459ms)
-✔ Refuse partial, gapped and missing intervals (0.202625ms)
-✔ A single late request and sustained latency produce different predictions (0.438209ms)
-✔ Every held-out time step and event is accounted for (0.139333ms)
+All three freshly compiled module.js files matched the running builds byte for byte.
+✔ Ignores duplicates, the upper boundary and unrelated operations, sorts by time (0.825416ms)
+✔ Nearest-rank p95 and even sample median are distinct (0.1135ms)
+✔ Empty data and time gaps are never zero-filled (0.058125ms)
+✔ Rejects malformed payload, invalid rows and unsupported step (0.164084ms)
+✔ Whole-window error rate is weighted by actual request count (0.101875ms)
+✔ Separated runs and training-only normalization (0.804916ms)
+✔ Refuse partial, gapped and missing intervals (0.156667ms)
+✔ A single late request and sustained latency produce different predictions (0.334ms)
+✔ Every held-out time step and event is accounted for (0.049333ms)
 ℹ tests 9
 ℹ suites 0
 ℹ pass 9
@@ -22,26 +24,26 @@ npm run check · exit 0. ESLint and tsc --noEmit for the three Grafana packages 
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 102.653708
-webpack 5.114.1 compiled successfully in 429 ms
-webpack 5.114.1 compiled successfully in 405 ms
-webpack 5.114.1 compiled successfully in 358 ms
+ℹ duration_ms 60.650166
+webpack 5.114.1 compiled successfully in 399 ms
+webpack 5.114.1 compiled successfully in 235 ms
+webpack 5.114.1 compiled successfully in 198 ms
 
 2. Fresh Grafana instance
-A separate Compose project with new database and Grafana volumes provisioned the supplied dashboard, data sources and three plugin builds. The test instance was then removed.
-  ✓  1 [auth] › node_modules/@grafana/plugin-e2e/dist/auth/auth.setup.js:5:7 › authenticate (51ms)
+A separate Compose project provisioned the supplied dashboard with fresh volumes, data sources and three plugin builds. The temporary services were then removed.
+  ✓  1 [auth] › node_modules/@grafana/plugin-e2e/dist/auth/auth.setup.js:5:7 › authenticate (77ms)
   ✓  2 [chromium] › tests/live.spec.ts:6:1 › SQL comparison, two panel identities and local model output (1.7s)
-  ✓  3 [chromium] › tests/pulse.spec.ts:4:1 › Live measures, keyboard navigation and pinning (1.5s)
+  ✓  3 [chromium] › tests/pulse.spec.ts:4:1 › Live measures, keyboard navigation and pinning (1.6s)
   3 passed (4.1s)
 
-3. Full Grafana browser suite on the restarted demo
-  ✓   1 [auth] › node_modules/@grafana/plugin-e2e/dist/auth/auth.setup.js:5:7 › authenticate (38ms)
-  ✓   2 [chromium] › tests/live.spec.ts:6:1 › SQL comparison, two panel identities and local model output (1.6s)
-  ✓   3 [chromium] › tests/live.spec.ts:38:1 › Real WebSocket with refresh disabled, forced disconnect and REST catch-up (6.1s)
+3. Browser suite on the restarted demo
+  ✓   1 [auth] › node_modules/@grafana/plugin-e2e/dist/auth/auth.setup.js:5:7 › authenticate (46ms)
+  ✓   2 [chromium] › tests/live.spec.ts:6:1 › SQL comparison, two panel identities and local model output (1.7s)
+  ✓   3 [chromium] › tests/live.spec.ts:38:1 › Real WebSocket with refresh disabled, forced disconnect and REST catch-up (5.2s)
   ✓   4 [chromium] › tests/live.spec.ts:138:1 › Model votes react to a change in Grafana input without a prediction API (2.3s)
   ✓   5 [chromium] › tests/pulse.spec.ts:4:1 › Live measures, keyboard navigation and pinning (1.5s)
   ✓   6 [chromium] › tests/pulse.spec.ts:26:1 › Datasource health test (1.5s)
-  ✓   7 [chromium] › tests/pulse.spec.ts:37:1 › Both editor parameters affect the result (1.3s)
+  ✓   7 [chromium] › tests/pulse.spec.ts:37:1 › Both editor parameters affect the result (1.2s)
   ✓   8 [chromium] › tests/pulse.spec.ts:49:1 › Empty range keeps the author visible (1.4s)
   ✓   9 [chromium] › tests/pulse.spec.ts:61:1 › Panel options change the warning line and cards (1.2s)
   ✓  10 [chromium] › tests/pulse.spec.ts:79:3 › Recover from 500 (2.3s)
@@ -53,14 +55,15 @@ Panel dimensions [ 320, 320, 596, 596 ]
 Panel dimensions [ 900, 900, 596, 596 ]
   ✓  15 [chromium] › tests/pulse.spec.ts:113:3 › Responsive panel at 900px (1.4s)
   ✓  16 [chromium] › tests/pulse.spec.ts:138:1 › Saved panel settings survive dashboard reload (2.3s)
-  16 passed (38.1s)
+  ✓  17 [chromium] › tests/replay.spec.ts:7:1 › Four offline replays match all 56 published model, threshold and label decisions (231ms)
+  17 passed (37.8s)
 
 4. Data consistency
 npm run verify · matching direct SQL, Grafana SQL and REST counts. SQL and JavaScript also matched each five-second interval for time, p95, requests and errors.
-{"from":1797879895192,"until":1797879955192,"operation":"register","postgres":99,"grafanaSQL":99,"rest":99,"matchedBuckets":12,"checked":["time","p95","requests","errors"]}
-{"from":1797879895192,"until":1797879955192,"operation":"search","postgres":100,"grafanaSQL":100,"rest":100,"matchedBuckets":13,"checked":["time","p95","requests","errors"]}
+{"from":1797880219338,"until":1797880279338,"operation":"register","postgres":100,"grafanaSQL":100,"rest":100,"matchedBuckets":13,"checked":["time","p95","requests","errors"]}
+{"from":1797880219338,"until":1797880279338,"operation":"search","postgres":100,"grafanaSQL":100,"rest":100,"matchedBuckets":13,"checked":["time","p95","requests","errors"]}
 WebSocket · refresh disabled, two copies per forwarded message, deliberate connection loss, REST recovery and successful client closure.
-{"dashboardRefresh": false, "opens": 2, "snapshots": 3, "sessions": [["5934", "5936", "5938", "5940", "5942"], ["5946", "5948"]], "clientClosed": true, "copiesPerFrame": 2, "from": "1797879788328", "to": "1797879968328", "buffer": 299, "database": 299}
+{"dashboardRefresh": false, "opens": 2, "snapshots": 3, "sessions": [["7014", "7016", "7018", "7020"], ["7024", "7026"]], "clientClosed": true, "copiesPerFrame": 2, "from": "1797880112167", "to": "1797880292167", "buffer": 300, "database": 300}
 
 5. Apache Superset 4.1.4
 Successfully compiled 7 files with Babel (102ms).

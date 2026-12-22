@@ -37,7 +37,21 @@ try {
     .first()
     .waitFor({ timeout: 5000 });
   console.log((await page.locator("body").innerText()).slice(-800));
-  await page.screenshot({ path: "docs/evidence/09-picker.png" });
+  // Wait for the dialog transition before capturing evidence of the chart name.
+  await picker.getByText("Arif Mert Şengel", { exact: true }).first().hover();
+  await picker.evaluate(async (el) => {
+    const animations =
+      el.closest(".ant-modal")?.getAnimations({ subtree: true }) ?? [];
+    await Promise.allSettled(
+      animations
+        .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+        .map((a) => a.finished),
+    );
+  });
+  await page.screenshot({
+    path: "docs/evidence/09-picker.png",
+    animations: "disabled",
+  });
 } finally {
   await browser.close();
 }

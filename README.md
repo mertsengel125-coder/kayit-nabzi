@@ -1,14 +1,24 @@
 # Kayıt Nabzı · Course registration latency
 
-**Arif Mert Şengel** · MIS 233.01 Advanced Web Development · Boğaziçi University
+**Arif Mert Şengel** · Individual project · MIS 233.01 Advanced Web Development · Boğaziçi University
 
 How differently do search and registration respond to a burst of slow requests? This local experiment measures two HTTP operations. A custom Grafana data source turns the measurements into time series. The first panel explains slowdowns with an in-browser classifier. A second independent panel compares both operations through SQL. An Apache Superset chart shows the same service from a three-minute perspective.
+
+[Public source](https://github.com/mertsengel125-coder/kayit-nabzi) · [Bonus evidence](#verification-and-bonus-evidence) · [Experiment report](research/README.md)
 
 [Open the local dashboard](http://127.0.0.1:3233/d/kayit-nabzi/) · [Query editor](docs/evidence/05-editor.png) · [Test results](docs/evidence/results.txt) · [Türkçe kullanım](KULLANIM.md)
 
 ![Grafana dashboard showing author and measured latency](docs/evidence/06-comparison.png)
 
+## Inspect the project
+
+- **Live path** — A local Node service times requests, stores each result in PostgreSQL and forwards committed rows over WebSocket. The [Kayıt API data source](plugins/sengel-kayit-datasource/src/plugin.json) combines history with incoming rows. The [Kayıt Nabzı panel](plugins/sengel-kayit-panel/src/plugin.json) reads those Grafana frames. The [Kayıt Karşılaştırma panel](plugins/sengel-window-panel/src/plugin.json) independently queries the same table via Grafana's PostgreSQL connector.
+- **Offline path** — Open [research/replay.html](research/replay.html) from the extracted project in a browser. Keep cases.js in the same folder. Switch between the four saved runs and move the slider to compare the threshold, model and injected label. The live dashboard performs inference. The offline viewer displays decisions generated with the same classifier.
+- **Superset** — The [named chart](docs/evidence/09-picker.png) is a separate React package with a [working SQL example](docs/evidence/09-explore.png). The Grafana demonstration runs independently.
+
 ## Run from source
+
+Clone [the repository](https://github.com/mertsengel125-coder/kayit-nabzi) or open the extracted Kayit-Nabzi directory from the course ZIP. Leave the hidden .config folders in place. The [environment reference](.env.example) documents the generated variables.
 
 Use Node 24 LTS (tested with 24.24.0), npm, Docker Engine and Compose. Run these commands in the project root on macOS, Linux or WSL2 with a running Docker engine. The first installation needs network access. No real student account, third-party API key or university service is needed.
 
@@ -52,22 +62,29 @@ On two held-out incidents the model avoided two false alarms. In 16 additional s
 
 ## Optional Superset demonstration
 
-Follow the [Superset build guide](superset/README.md) to install the named chart on Apache Superset 4.1.4. The chart queries the same PostgreSQL table directly when executed. It reports the percentile over the entire interval. A [CSV snapshot](docs/evidence/09-metrics.csv) is included for inspection. No image or upstream checkout is bundled.
+Follow the [Superset build guide](superset/README.md) to install the named chart on Apache Superset 4.1.4. The chart queries the same PostgreSQL table directly when executed. It reports the percentile over the entire interval. A [CSV snapshot](docs/evidence/09-metrics.csv) is included for inspection. Build the local Docker image from the supplied scripts. The Apache Superset checkout is separate.
 
 ## Verification and bonus evidence
+
+I request consideration for the implemented items below. The Superset extension is identified separately because the assignment also describes it as a track. The video and YouTube link are pending. This release makes no claim for a published video.
 
 | Criterion | Implementation and evidence |
 |---|---|
 | Build, load and author | [Initial panel](docs/evidence/01-core.png), [working dashboard](docs/evidence/06-comparison.png), three Grafana manifests and the production build |
-| Existing data source | Grafana PostgreSQL plugin, [provisioning](provisioning/datasources/sources.yaml) and [identical counts](docs/evidence/measurement-check.jsonl) |
-| New data source and transformations | [Source code](plugins/sengel-kayit-datasource/src), [health check](docs/evidence/04-source.png), [two query parameters](docs/evidence/05-editor.png) |
-| Panel operations and UI | [React and SVG](plugins/sengel-kayit-panel/src), [320 px light](docs/evidence/panel-light.png), [900 px dark](docs/evidence/panel-dark.png) |
+| Datasource usage | Grafana PostgreSQL plugin, [provisioning](provisioning/datasources/sources.yaml) and [identical counts](docs/evidence/measurement-check.jsonl) |
+| Datasource ops | [Filter, validate, deduplicate, sort, bucket and compute p95, median and error rates](plugins/sengel-kayit-datasource/src/aggregate.ts) · [Tests](tests/aggregate.test.mjs) |
+| Datasource add | [Source code](plugins/sengel-kayit-datasource/src), [health check](docs/evidence/04-source.png), [two query parameters](docs/evidence/05-editor.png) |
+| Panel ops | [Threshold and view controls](plugins/sengel-kayit-panel/src/module.tsx), pinning and hover [tests](tests/pulse.spec.ts) |
+| UI/UX | [React and SVG](plugins/sengel-kayit-panel/src), [320 px light](docs/evidence/panel-light.png), [900 px dark](docs/evidence/panel-dark.png) |
 | Additional panel | [SQL heatmap](plugins/sengel-window-panel/src), [both panels](docs/evidence/06-comparison.png) |
 | WebSocket | [Service](service/server.mjs), [reconnect test](tests/live.spec.ts), [stream trace](docs/evidence/07-stream.json) |
 | Client-side AI | [Classifier](plugins/sengel-kayit-panel/src/classifier.ts), [insight display](plugins/sengel-kayit-panel/src/Insight.tsx) |
 | Research and original design (VBB) | [Method and decisions](research/README.md), [run ledger](research/labels.csv), [predictions](research/results.json) |
 | Superset chart | [Package and registration](superset), [picker](docs/evidence/09-picker.png), [Explore](docs/evidence/09-explore.png) |
-| Code quality and tests | Typed modules, locked dependencies, [unit and browser tests](tests), [output](docs/evidence/results.txt) |
+| GitHub | [Public repository and history](https://github.com/mertsengel125-coder/kayit-nabzi) |
+| Documentation | [Installation](#run-from-source), [Mac guide](KULLANIM.md) and [research protocol](research/README.md) |
+| Good code | Separated model, service and typed plugins with [lint, type checks and production builds](package.json) |
+| Test | Typed modules, locked dependencies, [unit and browser tests](tests), [output](docs/evidence/results.txt) |
 | Reproducibility | [Dashboard JSON](dashboards/kayit.json), [Compose](compose.yaml), offline replay and installation steps |
 
 ```sh
@@ -81,6 +98,8 @@ npm run e2e
 
 Use the running stack for verify and e2e. Allow 40 seconds for the first six complete windows. Rebuild and restart Grafana if the model changes. Browser tests use a local admin session, write test evidence, check the provisioned endpoint and create a disposable dashboard copy for the persistence check. The error scenarios and controlled model inputs intercept requests in the test browser. The stream test forwards real messages twice and closes a test connection with dashboard refresh disabled. Normal measurements, the database comparison and Save & Test use the running services.
 
-## Tools and references
+## Authorship and references
 
-The two starter manifests and webpack configuration were generated using @grafana/create-plugin 10.2.2. The dashboard, query logic, local service, tests and documentation were developed with AI assistance. The Grafana plugins use Grafana’s [panel API](https://grafana.com/developers/plugin-tools/tutorials/build-a-panel-plugin), [data source API](https://grafana.com/developers/plugin-tools/tutorials/build-a-data-source-plugin), [data proxy](https://grafana.com/developers/plugin-tools/how-to-guides/data-source-plugins/fetch-data-from-frontend) and [plugin testing tools](https://grafana.com/developers/plugin-tools/e2e-test-a-plugin/).
+Arif Mert Şengel is the sole student submitting this project. AI assistance was used in planning, implementation, debugging, test automation, experimental analysis and documentation. All demonstration traffic is local. The Superset integration uses [Apache Superset 4.1 source](https://github.com/apache/superset/tree/5eb5d6077e4b0b0fa77f91398ac1d59de395b4a6) and generator templates. See [build details](superset/README.md) for the local adaptations.
+
+The two starter manifests and webpack configuration were generated using @grafana/create-plugin 10.2.2. The Grafana plugins use Grafana’s [panel API](https://grafana.com/developers/plugin-tools/tutorials/build-a-panel-plugin), [data source API](https://grafana.com/developers/plugin-tools/tutorials/build-a-data-source-plugin), [data proxy](https://grafana.com/developers/plugin-tools/how-to-guides/data-source-plugins/fetch-data-from-frontend) and [plugin testing tools](https://grafana.com/developers/plugin-tools/e2e-test-a-plugin/).

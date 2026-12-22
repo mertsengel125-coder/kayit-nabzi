@@ -6,9 +6,9 @@
 
 ## Başlatma ve durdurma
 
-- Mac’inde asıl proje klasöründeki **Baslat.command** dosyasına çift tıkla. Konteynerler hazır olunca Grafana açılır. Bu Mac’te Superset imajı da kurulu olduğu için başlatıcı iki uygulamayı birlikte çalıştırır. Superset’in açılması biraz daha uzun sürebilir. Çalışırken yeniden başlatman gerekmez.
+- Mac’inde asıl proje klasöründeki **Baslat.command** dosyasına çift tıkla. Konteynerler hazır olunca Grafana açılır. Superset imajı kuruluysa başlatıcı iki uygulamayı birlikte çalıştırır. Superset’in açılması biraz daha uzun sürebilir. Çalışırken yeniden başlatman gerekmez.
 - İşin bitince **Durdur.command** ile proje servislerini durdurabilirsin. Ayrı Colima sanal makinesini de durdurmak için Terminal’de `colima stop mis233` çalıştır. Veriler korunur.
-- Ayrı bir bilgisayarda veya temiz kurulumda [README](README.md) adımlarını uygula. Bu Mac’teki özel Colima profili projenin bulunduğu outputs klasörünü paylaşıyor. ZIP’i bu bilgisayarda başka bir konuma açıp asıl projeyle aynı anda çalıştırma.
+- Ayrı bir bilgisayarda veya temiz kurulumda [README](README.md) adımlarını uygula. Colima kullanıyorsan proje klasörünün sanal makineye paylaşıldığından emin ol. ZIP’i bu bilgisayarda başka bir konuma açıp asıl projeyle aynı anda çalıştırma.
 
 ## Düzenleme ve video provası
 
@@ -20,6 +20,10 @@
 6. Sağ üstten otomatik yenilemeyi kapat. Ana panelde WebSocket sayacının artmaya devam ettiğini göster. Ardından 30 saniyelik yenilemeyi geri aç. Alt panel bu yenilemeyle SQL verisini tekrar okur. Bir kutuyu seçip iki işlemin aynı andaki p95, istek ve hata oranlarını karşılaştır.
 7. Superset’e **admin** ve yerel dosyadaki **SS_PASSWORD** değeriyle giriş yap. Girişten sonra yukarıdaki grafik bağlantısını aç. İki işlem için son üç dakikanın p95 değerini göster. **View all charts** ekranında “Arif Mert Şengel” adına kayıtlı grafik türünü göster. Grafik eskiyse sorguyu tekrar çalıştır.
 8. Temel panoyu korumak için düzenlemeleri iptal et veya ayrı kaydet. Paylaşım için temiz ZIP’i kullan. Gizli ayarları, giriş ekranlarını veya çalışma klasörünü paylaşma.
+
+## Dört kayıtlı örneği incele
+
+İndirdiğin klasörde [deney ekranını](research/replay.html) tarayıcıda aç. Önce **Tek sıçrama**, sonra **Kalıcı gecikme** düğmesine bas. **Kısa toplu gecikme** düğmesi modelin hatasını gösterir. Sürgü ile aynı koşunun kararlarını inceleyebilirsin. Bunlar deneyde ölçülmüş kayıtlar. Ekrandaki 360 ms deney eşiği doğrulama kümesinde seçildi. Panonun 300 ms eşiğini kullanıcı değiştirebilir.
 
 ## Deney sonucunu nasıl anlatabilirsin?
 
