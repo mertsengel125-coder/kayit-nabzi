@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="tr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Kayıt Nabzı · Deney kaydı</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #091423;
+      color: #f1f7ff;
+      font: 16px/1.45 system-ui;
+      font-variant-numeric: tabular-nums;
+    }
+    main {
+      width: min(1050px, 94vw);
+      margin: 4vh auto;
+    }
+    header,
+    footer,
+    nav,
+    .keys,
+    .scores {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    header,
+    footer {
+      justify-content: space-between;
+    }
+    header b,
+    em {
+      color: #54e0bd;
+      font-style: normal;
+    }
+    header b {
+      letter-spacing: 0.16em;
+    }
+    h1 {
+      font-size: clamp(22px, 3vw, 36px);
+      margin: 14px 0 18px;
+    }
+    header,
+    footer,
+    .keys,
+    .scores {
+      color: #bacbe1;
+      font-size: 14px;
+    }
+    button {
+      border: 1px solid #486079;
+      background: transparent;
+      color: #f3f9ff;
+      font: inherit;
+      font-size: 15px;
+      border-radius: 6px;
+      padding: 9px 15px;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] {
+      color: #082334;
+      background: #54e0bd;
+      border-color: #54e0bd;
+    }
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 3px;
+    }
+    section {
+      background: #101f33;
+      margin: 17px 0;
+      padding: 18px 22px;
+      border-radius: 10px;
+    }
+    .keys {
+      gap: 24px;
+    }
+    .scores > div {
+      flex: 1;
+      min-width: 145px;
+      border-left: 2px solid #445c7b;
+      padding-left: 12px;
+    }
+    strong {
+      color: white;
+      font-size: clamp(17px, 2vw, 23px);
+      display: block;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      max-height: 32vh;
+    }
+    input {
+      width: 100%;
+      accent-color: #54e0bd;
+      margin: 0 0 20px;
+      cursor: pointer;
+    }
+    #note {
+      font-size: 17px;
+      margin: 18px 0 2px;
+    }
+    footer {
+      padding: 2px 0 10px;
+    }
+    footer b {
+      color: white;
+    }
+    .orange {
+      color: #ffb565;
+    }
+    .blue {
+      color: #9fb7ff;
+    }
+  </style>
+  <main>
+    <header>
+      <b>KAYIT NABZI</b><span>Yerel HTTP deneyi · Kayıttan oynatma</span>
+    </header>
+    <h1>Tek bir gecikme alarm için yeterli mi?</h1>
+    <nav aria-label="Deney koşusu"></nav>
+    <section>
+      <div class="keys">
+        <em>p95</em><span class="blue">Ortanca</span
+        ><span id="line" class="orange"></span
+        ><span>Her adım 5 sn · deney zamanı</span>
+      </div>
+      <svg
+        role="img"
+        aria-label="Dilimlere göre p95 ve ortanca, milisaniye"
+        viewBox="0 0 940 226"
+      ></svg>
+      <input aria-label="Karar dilimi" type="range" min="0" max="13" />
+      <div class="scores" aria-live="polite">
+        <div>Seçili p95<strong id="tail"></strong></div>
+        <div>Ortanca<strong id="mid"></strong></div>
+        <div>Sabit eşik<strong id="rule"></strong></div>
+        <div>k-NN kararı<strong id="vote"></strong></div>
+        <div>Deney etiketi<strong id="label"></strong></div>
+      </div>
+      <p id="note"></p>
+    </section>
+    <footer><span id="ref"></span><b>Arif Mert Şengel · MIS 233.01</b></footer>
+  </main>
+  <script src="cases.js"></script>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      { cases, k, threshold } = replayData;
+    const descriptions = [
+      ["Tek sıçrama", 2],
+      ["Kalıcı gecikme", 4],
+      ["Kısa toplu gecikme", 3],
+      ["Kademeli artış", 5],
+    ];
+    let current = 0;
+    const slider = $("input");
+    $("#line").textContent = "Deney eşiği · " + threshold + " ms";
+    function draw() {
+      const rows = cases[current].windows,
+        i = +slider.value,
+        r = rows[i],
+        a = r.p95 > threshold,
+        b = r.votes > k / 2;
+      const top =
+        Math.ceil(Math.max(threshold, ...rows.map((v) => v.p95)) / 100) * 100 +
+        100;
+      const x = (j) => 12 + (j * 916) / (rows.length - 1),
+        y = (v) => 208 - (v / top) * 186;
+      let plot = "";
+      for (let t = 0; t <= top; t += 100)
+        plot += '<path stroke="#294059" d="M12 ' + y(t) + 'h916"/>';
+      plot +=
+        '<path stroke="#ffb565" stroke-dasharray="7 6" d="M12 ' +
+        y(threshold) +
+        'h916"/><path stroke="#eee" d="M' +
+        x(i) +
+        ' 12V210"/>';
+      for (const [key, color] of [
+        ["median", "#9fb7ff"],
+        ["p95", "#54e0bd"],
+      ]) {
+        plot +=
+          '<polyline fill="none" stroke="' +
+          color +
+          '" stroke-width="3" points="' +
+          rows.map((v, j) => x(j) + "," + y(v[key])).join(" ") +
+          '"/>';
+        plot += rows
+          .map(
+            (v, j) =>
+              '<circle cx="' +
+              x(j) +
+              '" cy="' +
+              y(v[key]) +
+              '" r="' +
+              (j === i ? 7 : 3.5) +
+              '" fill="' +
+              color +
+              '"/>',
+          )
+          .join("");
+      }
+      $("svg").innerHTML = plot;
+      const ms = (v) =>
+        v.toLocaleString("tr-TR", { maximumFractionDigits: 1 }) + " ms";
+      $("#tail").textContent = ms(r.p95);
+      $("#mid").textContent = ms(r.median);
+      $("#rule").textContent = a ? "Alarm" : "Sessiz";
+      $("#vote").textContent =
+        (b ? "Alarm" : "Sessiz") + " · " + r.votes + "/" + k;
+      $("#label").textContent = r.actual ? "Kalıcı" : "Kalıcı değil";
+      $("#note").textContent =
+        (b === r.actual
+          ? b
+            ? "Model yavaşlamayı yakaladı."
+            : "Model alarm vermedi, karar doğru."
+          : b
+            ? "Model yanlış alarm verdi."
+            : "Model bu dilimde yavaşlamayı kaçırdı.") +
+        " " +
+        (a === r.actual
+          ? "Sabit eşik doğru karar verdi."
+          : a
+            ? "Sabit eşik yanlış alarm verdi."
+            : "Sabit eşik yavaşlamayı kaçırdı.");
+      $("#ref").textContent =
+        "Dilim " +
+        r.id +
+        "  ·  En yakın eğitim örneği " +
+        r.closest +
+        "  ·  " +
+        r.votes +
+        "/" +
+        k +
+        " yavaşlama oyu";
+    }
+    descriptions.forEach(([label, step], j) => {
+      const btn = document.createElement("button");
+      btn.textContent = label;
+      $("nav").append(btn);
+      btn.onclick = () => {
+        current = j;
+        slider.value = step;
+        document
+          .querySelectorAll("button")
+          .forEach((el) => el.setAttribute("aria-pressed", String(el === btn)));
+        draw();
+      };
+    });
+    slider.oninput = draw;
+    $("button").click();
+  </script>
+</html>

@@ -8,3 +8,7 @@ test-results/
 playwright-report/
 *.tsbuildinfo
 playwright/.auth/
+.env.*
+!.env.example
+*.pem
+*.key
